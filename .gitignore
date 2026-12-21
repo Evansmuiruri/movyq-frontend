@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+*.bak
+*.log
+node_modules/
+build/
+android/.gradle/
+android/local.properties
+android/app/build/
+android/app/src/main/assets/public/
