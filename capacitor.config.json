@@ -1,0 +1,47 @@
+{
+  "appId": "com.movyq.app",
+  "appName": "MovyQ",
+  "webDir": "build",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "buildOptions": {
+      "keystorePath": "release-key.keystore",
+      "keystoreAlias": "movyq",
+      "keystorePassword": "",
+      "keyPassword": ""
+    }
+  },
+  "ios": {
+    "scheme": "MovyQ",
+    "cordovaSwiftVersion": "5.0"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "launchAutoHide": true,
+      "backgroundColor": "#0F172A",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false,
+      "androidSpinnerStyle": "large",
+      "iosSpinnerStyle": "small",
+      "spinnerColor": "#3B82F6"
+    },
+    "StatusBar": {
+      "style": "dark",
+      "backgroundColor": "#0F172A",
+      "overlaysWebView": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_icon_config_sample",
+      "iconColor": "#3B82F6",
+      "sound": "beep.wav"
+    }
+  }
+}

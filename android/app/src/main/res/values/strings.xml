@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MovyQ</string>
+    <string name="title_activity_main">MovyQ</string>
+    <string name="package_name">com.movyq.app</string>
+    <string name="custom_url_scheme">com.movyq.app</string>
+</resources>

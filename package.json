@@ -1,0 +1,72 @@
+{
+  "name": "movyq-frontend",
+  "version": "2.0.0",
+  "private": true,
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^7.18.8",
+    "axios": "^1.4.0",
+    "recharts": "^2.7.2",
+    "date-fns": "^2.30.0",
+    "react-icons": "^4.10.1",
+    "react-spinners": "^0.13.8",
+    "@capacitor/core": "^5.0.0",
+    "@capacitor/android": "^5.0.0",
+    "@capacitor/ios": "^5.0.0",
+    "@capacitor/status-bar": "^5.0.0",
+    "@capacitor/splash-screen": "^5.0.0",
+    "@capacitor/preferences": "^5.0.0",
+    "@capacitor/network": "^5.0.0",
+    "@capacitor/app": "^5.0.0",
+    "@capacitor/haptics": "^5.0.0",
+    "@capacitor/keyboard": "^5.0.0",
+    "@capacitor/filesystem": "^5.0.0",
+    "@capacitor/share": "^5.0.0",
+    "@capacitor/browser": "^5.0.0",
+    "@capacitor/camera": "^5.0.0",
+    "@capacitor/device": "^5.0.0"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "capacitor:init": "npx cap init MovyQ com.movyq.app --web-dir=build",
+    "capacitor:add:android": "npx cap add android",
+    "capacitor:add:ios": "npx cap add ios",
+    "capacitor:sync": "npx cap sync",
+    "capacitor:copy": "npx cap copy",
+    "capacitor:open:android": "npx cap open android",
+    "capacitor:open:ios": "npx cap open ios",
+    "capacitor:build:android": "npm run build && npx cap copy && npx cap open android",
+    "capacitor:build:release": "npm run build && npx cap copy && cd android && ./gradlew assembleRelease",
+    "capacitor:build:apk": "npm run build && npx cap copy && cd android && ./gradlew assembleDebug",
+    "mobile:build": "npm run capacitor:build:release",
+    "mobile:dev": "npm run capacitor:build:apk",
+    "start:business": "cross-env REACT_APP_STANDALONE_MODULE=business react-scripts start",
+    "build:business": "cross-env REACT_APP_STANDALONE_MODULE=business react-scripts build"
+  },
+  "jest": {
+    "moduleNameMapper": {
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js"
+    }
+  },
+  "devDependencies": {
+    "react-scripts": "5.0.1",
+    "@capacitor/cli": "^5.0.0",
+    "cross-env": "^7.0.3"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  }
+}

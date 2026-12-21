@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release builds only: refuse plain http. Debug builds are untouched so you can still test against a laptop on Wi-Fi. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:usesCleartextTraffic="false" />
+</manifest>
