@@ -1,7 +1,10 @@
 import axios from 'axios';
 import { getToken, removeToken, removeUser } from './storage';
+import { supabase, supabaseEnabled, supabaseUrl } from './supabase';
 
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+const API_URL = supabaseEnabled
+  ? (process.env.REACT_APP_SUPABASE_API_URL || `${supabaseUrl}/functions/v1/api`)
+  : (process.env.REACT_APP_API_URL || 'http://localhost:5000/api');
 
 const api = axios.create({
   baseURL: API_URL,
@@ -28,6 +31,10 @@ api.interceptors.response.use(
     if ((status === 401 || badToken) && !isAuthCall) {
       await removeToken();
       await removeUser();
+      if (supabaseEnabled) {
+        const { error: signOutError } = await supabase.auth.signOut({ scope: 'local' });
+        if (signOutError) console.error('Could not clear the Supabase session:', signOutError);
+      }
       window.location.href = '/login';
     }
     return Promise.reject(error);
