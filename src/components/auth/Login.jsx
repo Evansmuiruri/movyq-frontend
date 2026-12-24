@@ -74,11 +74,16 @@ const Login = () => {
               </div>
             </>
           )}
-          <div style={{ marginBottom: '24px' }}>
+          <div style={{ marginBottom: mode === 'owner' ? '8px' : '24px' }}>
             <label style={{ display: 'block', marginBottom: '6px', fontSize: '14px', fontWeight: '500' }}>Password</label>
             <input type="password" className="input" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={6}
               autoComplete={mode === 'owner' ? 'current-password' : 'current-password'} />
           </div>
+          {mode === 'owner' && (
+            <div style={{ marginBottom: '24px', textAlign: 'right', fontSize: '14px' }}>
+              <Link to="/reset-password" style={{ color: 'var(--secondary)', textDecoration: 'none' }}>Forgot password?</Link>
+            </div>
+          )}
           <button type="submit" className="btn btn-primary" disabled={loading}>{loading ? 'Logging in...' : 'Log In'}</button>
         </form>
         {mode === 'owner' && (

@@ -78,6 +78,26 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const requestPasswordReset = async (email) => {
+    try {
+      const response = await authAPI.forgotPassword({ email });
+      return { success: true, message: response.data.message };
+    } catch (err) {
+      const message = err.response?.data?.error || 'Could not request a password reset';
+      return { success: false, error: message };
+    }
+  };
+
+  const resetPassword = async (email, code, newPassword) => {
+    try {
+      const response = await authAPI.resetPassword({ email, code, new_password: newPassword });
+      return { success: true, message: response.data.message };
+    } catch (err) {
+      const message = err.response?.data?.error || 'Could not reset your password';
+      return { success: false, error: message };
+    }
+  };
+
   const login = async (email, password) => {
     setError(null); setLoading(true);
     try {
@@ -115,7 +135,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, error, register, verifyEmail, resendCode, login, staffLogin, logout, isAuthenticated: !!user, isStaff: user?.role === 'staff' }}>
+    <AuthContext.Provider value={{ user, loading, error, register, verifyEmail, resendCode, requestPasswordReset, resetPassword, login, staffLogin, logout, isAuthenticated: !!user, isStaff: user?.role === 'staff' }}>
       {children}
     </AuthContext.Provider>
   );
